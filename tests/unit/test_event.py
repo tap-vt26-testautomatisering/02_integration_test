@@ -22,6 +22,7 @@ class FakeMemberService:
 # kontrollera att den registrerat medlem på eventet
 # kontrollera att den anropar rätt metod i MS
 
+@pytest.mark.unit
 def test_register_new_member__fake(event):
     fake_ms = FakeMemberService()
 
@@ -31,6 +32,7 @@ def test_register_new_member__fake(event):
     assert fake_ms.register_called == True
 
 
+@pytest.mark.unit
 def test_register_new_member__mock(event, mocker):
     mock_ms = mocker.Mock(spec=MemberService)
 
