@@ -3,6 +3,9 @@ import pytest
 from src.dive.event import Event
 from src.dive.member_service import MemberService
 
+# Unit test: testar varje enhet separat
+
+
 class FakeMemberService:
     def __init__(self):
         self.register_called = False
@@ -11,10 +14,6 @@ class FakeMemberService:
         self.register_called = True
 
 
-@pytest.fixture
-def event():
-    e = Event("Bad från bryggan")
-    return e
 
 # Strategi:
 # skapa ett event-objekt
@@ -24,19 +23,19 @@ def event():
 # kontrollera att den anropar rätt metod i MS
 
 def test_register_new_member__fake(event):
-    fakeMs = FakeMemberService()
+    fake_ms = FakeMemberService()
 
-    event.register_new_member('Kalle', fakeMs)
+    event.register_new_member('Kalle', fake_ms)
 
     assert 'Kalle' in event.participants
-    assert fakeMs.register_called == True
+    assert fake_ms.register_called == True
 
 
 def test_register_new_member__mock(event, mocker):
-    mockMs = mocker.Mock(spec=MemberService)
+    mock_ms = mocker.Mock(spec=MemberService)
 
-    event.register_new_member('Kajsa', mockMs)
+    event.register_new_member('Kajsa', mock_ms)
 
     assert 'Kajsa' in event.participants
-    assert mockMs.register_new_member.called
-    mockMs.register_new_member.assert_called_with('Kajsa')
+    assert mock_ms.register_new_member.called
+    mock_ms.register_new_member.assert_called_with('Kajsa')
